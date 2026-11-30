@@ -24,7 +24,7 @@ To build `vendor_boot.img`:
 ```bash
 export ALLOW_MISSING_DEPENDENCIES=true
 source build/envsetup.sh
-lunch twrp_fogos-eng
+lunch twrp_fogos-bp2a-eng
 mka vendorbootimage
 ```
 
