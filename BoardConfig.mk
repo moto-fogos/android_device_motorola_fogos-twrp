@@ -148,6 +148,9 @@ TW_INCLUDE_FBE_METADATA_DECRYPT := true
 TW_NO_EXFAT_FUSE := true
 TW_INCLUDE_REPACKTOOLS := true
 TW_INCLUDE_RESETPROP := true
+TW_INCLUDE_LIBRESETPROP := true
+TW_OVERRIDE_SYSTEM_PROPS := ;ro.build.version.release;ro.build.version.release=ro.system.build.version.release;ro.build.version.security_patch;ro.vendor.build.security_patch;
+TW_OVERRIDE_PROPS_ADDITIONAL_PARTITIONS := /vendor
 
 # Statusbar icons flags
 TW_STATUS_ICONS_ALIGN := center
