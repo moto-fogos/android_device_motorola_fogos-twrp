@@ -73,10 +73,12 @@ PRODUCT_SOONG_NAMESPACES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
 
-# Touch firmware in vendor_ramdisk for kernel 6.1 early loading
+# Touch firmware in vendor_ramdisk and recovery root for kernel 6.1 loading
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/vendor/firmware/ILITEK_FW:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/ILITEK_FW \
-    $(LOCAL_PATH)/recovery/root/vendor/firmware/chipone_firmware.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/chipone_firmware.bin
+    $(LOCAL_PATH)/recovery/root/vendor/firmware/chipone_firmware.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/chipone_firmware.bin \
+    $(LOCAL_PATH)/recovery/root/vendor/firmware/ILITEK_FW:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/ILITEK_FW \
+    $(LOCAL_PATH)/recovery/root/vendor/firmware/chipone_firmware.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/chipone_firmware.bin
 
 # Recovery-only QSEECom kernel module for FBE decryption
 PRODUCT_COPY_FILES += \

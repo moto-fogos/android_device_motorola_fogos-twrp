@@ -28,10 +28,21 @@
 
 on early-init
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
+    chmod 0644 /lib/firmware/chipone_firmware.bin
+    chmod 0644 /lib/firmware/ILITEK_FW
+    mkdir /vendor/firmware 0755 root root
+    mount tmpfs tmpfs /vendor/firmware mode=0755,uid=0,gid=0
+    copy /lib/firmware/chipone_firmware.bin /vendor/firmware/chipone_firmware.bin
+    copy /lib/firmware/ILITEK_FW /vendor/firmware/ILITEK_FW
+    chmod 0644 /vendor/firmware/chipone_firmware.bin
+    chmod 0644 /vendor/firmware/ILITEK_FW
 
 on init
     write /sys/class/backlight/panel0-backlight/brightness 200
     setprop sys.usb.configfs 1
+
+on boot
+    write /sys/chipone-tddi/cts_firmware/update_from_file /vendor/firmware/chipone_firmware.bin,sram
 
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
