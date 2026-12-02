@@ -101,7 +101,6 @@ TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 
 # Props
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
-TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 # QCOM encryption and decryption
 BOARD_USES_QCOM_FBE_DECRYPTION := true
