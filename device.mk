@@ -58,6 +58,12 @@ TARGET_RECOVERY_DEVICE_MODULES += \
 PRODUCT_PACKAGES += \
     fastbootd
 
+# Recovery USB VID/PID (Motorola)
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.recovery.usb.vid=22b8 \
+    ro.recovery.usb.adb.pid=2E81 \
+    ro.recovery.usb.fastboot.pid=2E80
+
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
