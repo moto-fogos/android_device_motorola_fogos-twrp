@@ -54,6 +54,13 @@ on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice:-4804000.ufshc}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice:-4804000.ufshc} /dev/block/bootdevice
 
+    # Mount firmware and persist for QSEECom/Keymaster TA loading and GPFS
+    mkdir /vendor/firmware_mnt 0755 root root
+    mount ext4 /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix} /vendor/firmware_mnt ro nosuid nodev context=u:object_r:firmware_file:s0
+    mkdir /mnt/vendor 0755 root root
+    mkdir /mnt/vendor/persist 0755 root root
+    mount ext4 /dev/block/bootdevice/by-name/persist /mnt/vendor/persist ro noatime nosuid nodev
+
     # Load QSEECom kernel module for FBE decryption
     insmod /vendor/lib/modules/qseecom_dlkm.ko
     wait /dev/qseecom 5
@@ -74,16 +81,22 @@ on property:ro.crypto.state=unsupported
     stop vendor.qseecomd
     stop vendor.keymaster-4-1-qti
     stop vendor.gatekeeper-1-0
+    umount /vendor/firmware_mnt
+    umount /mnt/vendor/persist
 
 on property:ro.crypto.state=unencrypted
     stop vendor.qseecomd
     stop vendor.keymaster-4-1-qti
     stop vendor.gatekeeper-1-0
+    umount /vendor/firmware_mnt
+    umount /mnt/vendor/persist
 
 on property:twrp.all.users.decrypted=true
     stop vendor.qseecomd
     stop vendor.keymaster-4-1-qti
     stop vendor.gatekeeper-1-0
+    umount /vendor/firmware_mnt
+    umount /mnt/vendor/persist
 
 service vendor.qseecomd /system/bin/qseecomd
     user root
