@@ -36,6 +36,7 @@ BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt/dtb
 # The bootloader rewrites the serial console arguments to null itself, but
 # fails to boot when they are absent; keep them as on stock.
 BOARD_KERNEL_CMDLINE := \
+    androidboot.boot_devices=soc/4804000.ufshc \
     androidboot.console=ttyMSM0 \
     androidboot.serialconsole=0 \
     androidboot.hardware=qcom \
