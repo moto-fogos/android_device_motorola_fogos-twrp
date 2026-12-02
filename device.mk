@@ -80,6 +80,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/vendor/firmware/ILITEK_FW:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/ILITEK_FW \
     $(LOCAL_PATH)/recovery/root/vendor/firmware/chipone_firmware.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/chipone_firmware.bin
 
-# Recovery-only QSEECom kernel module for FBE decryption
+# Recovery-only kernel modules (QSEECom for FBE decryption, LDO vibrator for haptics)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/recovery_modules/qseecom_dlkm.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/qseecom_dlkm.ko
+    $(LOCAL_PATH)/prebuilt/recovery_modules/qseecom_dlkm.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/qseecom_dlkm.ko \
+    $(LOCAL_PATH)/prebuilt/recovery_modules/leds-qpnp-vibrator-ldo.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/leds-qpnp-vibrator-ldo.ko
