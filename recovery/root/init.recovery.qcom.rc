@@ -79,11 +79,13 @@ on fs
 
     start vendor.qseecomd
 
-on property:vendor.sys.listeners.registered=true
+# Wait for TW_OVERRIDE_SYSTEM_PROPS (completes before twrp.apex.loaded=true)
+# so Keymaster configures TrustZone with the ROM's OS version and patch levels.
+on property:twrp.apex.loaded=true && property:vendor.sys.listeners.registered=true
     start vendor.keymaster-4-1-qti
     start vendor.gatekeeper-1-0
 
-on property:sys.listeners.registered=true
+on property:twrp.apex.loaded=true && property:sys.listeners.registered=true
     start vendor.keymaster-4-1-qti
     start vendor.gatekeeper-1-0
 
