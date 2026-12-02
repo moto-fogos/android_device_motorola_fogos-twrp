@@ -53,6 +53,7 @@ on property:ro.boot.usbcontroller=*
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice:-4804000.ufshc}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice:-4804000.ufshc} /dev/block/bootdevice
+    start vendor.boot-qti
 
     # Mount firmware and persist for QSEECom/Keymaster TA loading and GPFS
     mkdir /vendor/firmware_mnt 0755 root root

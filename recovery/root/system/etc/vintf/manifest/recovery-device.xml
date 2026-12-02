@@ -1,0 +1,7 @@
+<!-- AIDL HALs exposed by services included in the recovery ramdisk. -->
+<manifest version="9.0" type="framework">
+    <hal format="aidl">
+        <name>android.hardware.boot</name>
+        <fqname>IBootControl/default</fqname>
+    </hal>
+</manifest>
